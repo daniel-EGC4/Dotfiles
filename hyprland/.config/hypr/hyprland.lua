@@ -51,6 +51,7 @@ local menu        = "hyprlauncher"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
+  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
   hl.exec_cmd("nm-applet")
   hl.exec_cmd("waybar & hyprpaper")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
