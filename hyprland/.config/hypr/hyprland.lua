@@ -300,6 +300,12 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
 end
 
+-- Switch window directions with mainMod + CTRL + arrow keys
+    hl.bind(mainMod .. " + CTRL + left",	 hl.dsp.window.move({ direction = "left"}))
+    hl.bind(mainMod .. " + CTRL + right",	 hl.dsp.window.move({ direction = "right"}))
+    hl.bind(mainMod .. " + CTRL + up", 		 hl.dsp.window.move({ direction = "up"}))
+    hl.bind(mainMod .. " + CTRL +  down", 	 hl.dsp.window.move({ direction = "down"}))
+
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
