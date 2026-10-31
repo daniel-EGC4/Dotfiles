@@ -239,7 +239,7 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "us",
+        kb_layout  = "es",
         kb_variant = "",
         kb_model   = "",
         kb_options = "",
@@ -282,7 +282,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
@@ -301,13 +301,19 @@ for i = 1, 10 do
 end
 
 -- Switch window directions with mainMod + CTRL + arrow keys
-    hl.bind(mainMod .. " + CTRL + left",	 hl.dsp.window.move({ direction = "left"}))
-    hl.bind(mainMod .. " + CTRL + right",	 hl.dsp.window.move({ direction = "right"}))
-    hl.bind(mainMod .. " + CTRL + up", 		 hl.dsp.window.move({ direction = "up"}))
-    hl.bind(mainMod .. " + CTRL +  down", 	 hl.dsp.window.move({ direction = "down"}))
+hl.bind(mainMod .. " + CTRL + left",	 hl.dsp.window.move({ direction = "left"}))
+hl.bind(mainMod .. " + CTRL + right",	 hl.dsp.window.move({ direction = "right"}))
+hl.bind(mainMod .. " + CTRL + up", 	 hl.dsp.window.move({ direction = "up"}))
+hl.bind(mainMod .. " + CTRL +  down", 	 hl.dsp.window.move({ direction = "down"}))
 
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+-- Launch apps with CTRL + SHIFT + letter 
+hl.bind("CTRL + ALT + B", hl.dsp.exec_cmd("brave"))
+hl.bind("CTRL + ALT + F", hl.dsp.exec_cmd("firefox"))
+hl.bind("CTRL + ALT + L", hl.dsp.exec_cmd("librewolf"))
+
+ 
+-- Example special workspace (scratchpad) 
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic")) 
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
