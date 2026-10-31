@@ -8,7 +8,7 @@
     // Choose the order of the modules
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "network", "cpu", "memory", "battery", "tray"],
+    "modules-right": ["pulseaudio", "bluetooth", "network", "cpu", "memory", "battery", "tray"],
     // Modules configuration
     // "sway/workspaces": {
     //     "disable-scroll": true,
@@ -84,7 +84,7 @@
         "icons": {
         "blueman": "bluetooth",
         //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
+        }
     },
     "clock": {
         // "timezone": "America/New_York",
@@ -154,9 +154,9 @@
 	"format-disabled": "Bluetooth off",
 	"format-connected": "Connected: {num_connections}",
 	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-	"tooltip-dormat-enumerate-connected": "{device_alias}\t{device_address}",
+	"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
 	"on-click": "blueman-manager"
-}
+},
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon} {format_source}",
