@@ -107,7 +107,7 @@
         "format-icons": ["", "", ""]
     },
     "backlight": {
-        // "device": "acpi_video1",
+        "device": "acpi_video1",
         "format": "{percent}% {icon}",
         "format-icons": ["", "", "", "", "", "", "", "", ""]
     },
@@ -149,6 +149,14 @@
         "format-disconnected": "Disconnected ⚠",
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
+    "bluetooth": {
+	"format": "Bluetooth",
+	"format-disabled": "Bluetooth off",
+	"format-connected": "Connected: {num_connections}",
+	"tooltip-format": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+	"tooltip-dormat-enumerate-connected": "{device_alias}\t{device_address}",
+	"on-click": "blueman-manager"
+}
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon} {format_source}",
